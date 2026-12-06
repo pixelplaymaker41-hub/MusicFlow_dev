@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="MusicFlow is your private, offline-first music player. Add music from your device and listen anywhere.">
+  <title>MusicFlow — your music, your way</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="MusicFlow home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Music<span class="brand-light">Flow</span></span></a>
+      <div class="nav-label">LIBRARY</div>
+      <button class="nav-item active" type="button"><span class="nav-icon">▤</span> Your library</button>
+      <button class="nav-item" id="favoritesNav" type="button"><span class="nav-icon">♡</span> Favorites <span class="nav-count" id="favoriteCount">0</span></button>
+      <div class="sidebar-rule"></div>
+      <div class="playlist-heading"><span class="nav-label">PLAYLISTS</span><button class="icon-button small" id="newPlaylist" type="button" aria-label="Create playlist" title="Create playlist">＋</button></div>
+      <div class="playlist-empty" id="playlistList">Your playlists will show up here.</div>
+      <div class="sidebar-bottom"><div class="offline-badge"><span class="online-dot"></span><span><strong>Offline ready</strong><small>Your music stays on this device</small></span></div></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="history-controls" aria-label="Navigation"><button class="icon-button" type="button" aria-label="Go back" disabled>‹</button><button class="icon-button" type="button" aria-label="Go forward" disabled>›</button></div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search your library" autocomplete="off" aria-label="Search your library"><kbd>⌘ K</kbd></label>
+        <div class="local-label"><span class="local-dot"></span> LOCAL LIBRARY</div>
+      </header>
+
+      <section class="welcome-section">
+        <div class="welcome-copy"><div class="eyebrow"><span class="sparkle">✦</span> YOUR PERSONAL SOUNDTRACK</div><h1>Every mood.<br><span>One flow.</span></h1><p>Your music, always within reach. No signal needed.</p><div class="welcome-actions"><button class="primary-button" id="addMusicHero" type="button"><span>＋</span> Add your music</button><button class="text-button" id="howItWorks" type="button">How it works <span>↗</span></button></div></div>
+        <div class="hero-art" aria-hidden="true"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-disc"><div class="disc-groove groove-one"></div><div class="disc-groove groove-two"></div><div class="disc-label"><span class="mini-mark">♫</span></div></div><div class="floating-note note-one">♪</div><div class="floating-note note-two">♫</div><div class="art-glow"></div></div>
+      </section>
+
+      <section class="library-section" aria-labelledby="libraryTitle">
+        <div class="section-heading"><div><div class="eyebrow muted-eyebrow">MADE FOR YOU</div><h2 id="libraryTitle">Your library <span id="trackCount" class="track-count">0 tracks</span></h2></div><div class="section-actions"><button class="sort-button" id="sortButton" type="button" title="Change sort order">Recently added <span>⌄</span></button><button class="icon-button add-button" id="addMusicButton" type="button" aria-label="Add music" title="Add music">＋</button></div></div>
+        <div class="library-table" id="libraryTable">
+          <div class="table-head"><span class="track-number">#</span><span>TITLE</span><span>ALBUM</span><span>DATE ADDED</span><span class="duration-head">◷</span><span></span></div>
+          <div id="trackList" class="track-list"></div>
+        </div>
+        <div class="empty-state" id="emptyState"><div class="empty-icon">♫</div><h3>Your library is a blank canvas</h3><p>Add audio files from your device to get the music going.<br>Everything stays private and available offline.</p><button class="primary-button" id="addMusicEmpty" type="button">＋ Choose audio files</button><div class="supported-formats">MP3 · WAV · OGG · M4A · FLAC · and more</div></div>
+        <div class="no-results" id="noResults" hidden><span>⌕</span><p>No tracks match your search.</p></div>
+      </section>
+      <footer class="page-footer"><span>Made for listening, not scrolling.</span><span>♫ &nbsp; MusicFlow</span></footer>
+    </main>
+  </div>
+
+  <div class="player-bar" id="playerBar">
+    <div class="now-playing"><div class="cover-art" id="currentCover"><span>♫</span></div><div class="now-playing-info"><strong id="currentTitle">Choose a track</strong><span id="currentArtist">Your library is waiting</span></div><button class="like-button" id="likeCurrent" type="button" aria-label="Add to favorites" title="Add to favorites">♡</button></div>
+    <div class="player-center"><div class="player-controls"><button class="control-button shuffle-button" id="shuffleButton" type="button" aria-label="Shuffle" title="Shuffle">⤨</button><button class="control-button" id="previousButton" type="button" aria-label="Previous track" title="Previous">|‹</button><button class="play-button" id="playButton" type="button" aria-label="Play" title="Play"><span id="playIcon">▶</span></button><button class="control-button" id="nextButton" type="button" aria-label="Next track" title="Next">›|</button><button class="control-button" id="repeatButton" type="button" aria-label="Repeat off" title="Repeat off">↻</button></div><div class="progress-row"><span id="currentTime">0:00</span><input id="seekBar" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="totalTime">0:00</span></div></div>
+    <div class="player-extras"><span class="volume-icon" aria-hidden="true">◖</span><input id="volumeBar" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"><button class="queue-button" id="queueButton" type="button" aria-label="Your library" title="Your library">☷</button></div>
+  </div>
+
+  <input id="fileInput" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac,.opus,.aiff" multiple hidden>
+  <input id="folderInput" type="file" accept="audio/*" webkitdirectory multiple hidden>
+  <audio id="audioPlayer" preload="metadata"></audio>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="infoDialog" class="info-dialog"><button class="dialog-close" id="closeDialog" type="button" aria-label="Close">×</button><div class="eyebrow">A LITTLE MORE ABOUT MUSICFLOW</div><h2>Your music.<br>Your device.<br><span>No connection required.</span></h2><p>MusicFlow is an offline-first player. Choose audio files from your device and they’ll be saved in this browser’s local storage, so you can come back to them later—even without internet.</p><p>Your audio never leaves your device. For the best experience, use a modern browser and keep enough storage available.</p><button class="primary-button" id="dialogAddMusic" type="button">＋ Add your first tracks</button></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
